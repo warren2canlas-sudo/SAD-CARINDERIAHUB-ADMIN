@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carinderia Hub | Admin Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #fafafa; color: #333; }
+
+    /* HEADER */
+    header {
+      background: #d62828;
+      color: white;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo { font-size: 1.5rem; font-weight: bold; }
+    nav a {
+      color: white; margin-left: 15px; text-decoration: none; font-weight: bold;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    /* DASHBOARD CARDS */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: white; border-radius: 12px; padding: 20px; text-align: center;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s ease;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card h3 { margin-bottom: 10px; color: #d62828; }
+    .card p { font-size: 1.4rem; font-weight: bold; }
+
+    /* SECTIONS */
+    section {
+      margin: 25px auto; padding: 20px;
+      background: white; border-radius: 12px; max-width: 1200px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    section h2 { margin-bottom: 15px; color: #d62828; text-align: center; }
+
+    /* TABLES */
+    table {
+      width: 100%; border-collapse: collapse; margin-top: 15px;
+    }
+    th, td {
+      padding: 12px; border: 1px solid #ddd; text-align: center;
+    }
+    th { background: #d62828; color: white; }
+    tr:nth-child(even) { background: #f9f9f9; }
+
+    /* FORM */
+    .form-container {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px;
+    }
+    .form-container label { font-weight: bold; margin-bottom: 5px; display: block; }
+    .form-container input, .form-container select {
+      padding: 10px; border: 1px solid #ccc; border-radius: 8px; width: 100%;
+    }
+    .form-container button {
+      grid-column: span 2; background: #d62828; color: white;
+      border: none; padding: 12px; border-radius: 8px;
+      font-size: 1rem; cursor: pointer; transition: background 0.2s ease;
+    }
+    .form-container button:hover { background: #a51e1e; }
+
+    /* BAR CHART */
+    .chart-container {
+      display: flex; justify-content: space-around; align-items: flex-end;
+      height: 250px; margin-top: 20px; padding: 0 20px;
+    }
+    .bar {
+      width: 60px; border-radius: 6px 6px 0 0; background: #d62828;
+      position: relative; display: flex; justify-content: center;
+      align-items: flex-end; color: white; font-size: 0.8rem; font-weight: bold;
+    }
+    .bar span { position: absolute; bottom: -20px; color: #333; }
+    .bar:hover { background: #a51e1e; }
+    .bar1 { height: 180px; }
+    .bar2 { height: 220px; }
+    .bar3 { height: 150px; }
+    .bar4 { height: 100px; }
+    .bar5 { height: 190px; }
+
+    /* LINE CHART */
+    .line-chart {
+      position: relative; width: 100%; height: 250px;
+      border-left: 2px solid #ddd; border-bottom: 2px solid #ddd;
+      margin-top: 20px; padding: 20px 40px;
+      display: flex; justify-content: space-between; align-items: flex-end;
+    }
+    .point {
+      position: relative; width: 14px; height: 14px;
+      background: #d62828; border-radius: 50%;
+      z-index: 2;
+    }
+    .point::after {
+      content: attr(data-label);
+      position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%);
+      font-size: 0.8rem; color: #333;
+    }
+    /* Connecting lines */
+    .line {
+      position: absolute; height: 2px; background: #d62828;
+      z-index: 1;
+    }
+    .line1 { top: 90px; left: 70px; width: 140px; transform: rotate(-15deg); }
+    .line2 { top: 50px; left: 210px; width: 140px; transform: rotate(25deg); }
+    .line3 { top: 120px; left: 350px; width: 140px; transform: rotate(-20deg); }
+    .line4 { top: 80px; left: 490px; width: 140px; transform: rotate(10deg); }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 15px; margin-top: 20px; background: #eee;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">🍴 Carinderia Hub Admin</div>
+    <nav>
+      <a href="Chp.html">Products</a>
+      <a href="LC.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- DASHBOARD CARDS -->
+  <div class="dashboard">
+    <div class="card"><h3>Total Products</h3><p>17</p></div>
+    <div class="card"><h3>Total Sales</h3><p>₱3.000</p></div>
+    <div class="card"><h3>Low Stock</h3><p>7 Items</p></div>
+    <div class="card"><h3>Pending Orders</h3><p>9</p></div>
+  </div>
+
+  <!-- BAR CHART -->
+  <section>
+    <h2>📊 Top 5 Best-Selling Meals</h2>
+    <div class="chart-container">
+      <div class="bar bar1"><span>Adobo</span></div>
+      <div class="bar bar2"><span>Sisig</span></div>
+      <div class="bar bar3"><span>Halo-Halo</span></div>
+      <div class="bar bar4"><span>Ice Tea</span></div>
+      <div class="bar bar5"><span>Tapsilog</span></div>
+    </div>
+  </section>
+
+  <!-- LINE CHART -->
+  <section>
+    <h2>📈 Weekly Sales Trend</h2>
+    <div class="line-chart">
+      <div class="point" style="margin-bottom: 80px;" data-label="Mon"></div>
+      <div class="point" style="margin-bottom: 120px;" data-label="Tue"></div>
+      <div class="point" style="margin-bottom: 60px;" data-label="Wed"></div>
+      <div class="point" style="margin-bottom: 100px;" data-label="Thu"></div>
+      <div class="point" style="margin-bottom: 140px;" data-label="Fri"></div>
+
+      <!-- Connecting Lines -->
+      <div class="line line1"></div>
+      <div class="line line2"></div>
+      <div class="line line3"></div>
+      <div class="line line4"></div>
+    </div>
+  </section>
+
+  <!-- RECENT ORDERS -->
+  <section>
+    <h2>📦 Recent Orders</h2>
+    <table>
+      <tr><th>Order ID</th><th>Customer</th><th>Contact</th><th>Adress</th><th>Items</th><th>Total</th><th>Status</th></tr>
+      <tr><td>#1001</td><td>Juan Dela Cruz</td><td>+63 952344194</td><td>Zone 7 Sb.</td><td>2</td><td>₱250</td><td>Pending</td></tr>
+      <tr><td>#1002</td><td>Maria Santos</td><td>+63 972342765</td><td>Zone 3 Dila2</td><td>3</td><td>₱360</td><td>Completed</td></tr>
+    </table>
+  </section>
+
+  <!-- INVENTORY -->
+  <section>
+    <h2>📋 Inventory</h2>
+    <table>
+      <tr><th>Product</th><th>Category</th><th>Stock</th><th>Price</th></tr>
+      <tr><td>Chicken Adobo</td><td>Daily Meals</td><td>25</td><td>₱100</td></tr>
+      <tr><td>Halo-Halo</td><td>Desserts</td><td>5</td><td>₱90</td></tr>
+    </table>
+  </section>
+
+  <!-- ADD PRODUCT -->
+  <section>
+    <h2>➕ Add New Product</h2>
+    <form class="form-container">
+      <div><label>Product Name</label><input type="text" placeholder="Enter product name"></div>
+      <div><label>Price (₱)</label><input type="number" placeholder="Enter price"></div>
+      <div><label>Category</label>
+        <select><option>Daily Meals</option><option>Combo Meals</option><option>Drinks & Desserts</option></select>
+      </div>
+      <div><label>Stock</label><input type="number" placeholder="Enter stock"></div>
+      <div style="grid-column: span 2;"><label>Upload Image</label><input type="file"></div>
+      <button type="submit">Add Product</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    &copy; 2025 Carinderia Hub Admin | All Rights Reserved
+  </footer>
+
+</body>
+</html>
